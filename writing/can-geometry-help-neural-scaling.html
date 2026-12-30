@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Can Geometry Help Neural Scaling Laws? — Soham Mehra</title>
+  <meta name="description" content="How symmetry and geometry might help data efficiency for those modeling the brain at scale.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="canonical" href="https://sohammehra.com/writing/can-geometry-help-neural-scaling.html">
+  <link rel="preload" href="/fonts/signifier/Signifier-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/roobert/Roobert-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+  <meta property="og:title" content="Can Geometry Help Neural Scaling Laws? — Soham Mehra">
+  <meta property="og:description" content="How symmetry and geometry might help data efficiency for those modeling the brain at scale.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sohammehra.com/writing/can-geometry-help-neural-scaling.html">
+  <meta property="og:image" content="https://sohammehra.com/writing/images/geometry-scaling-error-rate.png">
+  <meta property="article:published_time" content="2026-08-17">
+  <meta property="article:author" content="https://sohammehra.com">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@sohammehra_">
+  <meta name="twitter:title" content="Can Geometry Help Neural Scaling Laws? — Soham Mehra">
+  <meta name="twitter:description" content="How symmetry and geometry might help data efficiency for those modeling the brain at scale.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Can Geometry Help Neural Scaling Laws?",
+    "datePublished": "2026-08-17",
+    "author": {
+      "@type": "Person",
+      "name": "Soham Mehra",
+      "url": "https://sohammehra.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Soham Mehra"
+    },
+    "mainEntityOfPage": "https://sohammehra.com/writing/can-geometry-help-neural-scaling.html"
+  }
+  </script>
+
+  <link rel="stylesheet" href="/shared.css">
+  <style>
+    .page {
+      position: relative;
+    }
+
+    .article-nav {
+      padding: 1.5rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      animation: fadeIn 0.2s ease forwards;
+      opacity: 0;
+    }
+
+    .article-nav a {
+      color: var(--text-60);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .article-nav a:hover {
+      color: var(--text);
+    }
+
+    .article-nav .nav-sep {
+      color: var(--text-10);
+      margin: 0 0.5rem;
+    }
+
+    .article-content {
+      max-width: 38rem;
+      padding: 2rem 2rem 4rem;
+      animation: fadeIn 0.2s ease forwards;
+      opacity: 0;
+    }
+
+    .article-content time {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-40);
+      margin-bottom: 1rem;
+    }
+
+    .article-content h1 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin: 0 0 2rem;
+      line-height: 1.2;
+    }
+
+    .article-content p {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text-60);
+      margin: 0 0 1.25rem;
+    }
+
+    .article-content hr {
+      border: none;
+      height: 1px;
+      background: var(--text-10);
+      margin: 2rem 0;
+    }
+
+    .article-content h2 {
+      font-family: var(--font-heading);
+      font-size: 1.375rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin: 2.25rem 0 0.875rem;
+      line-height: 1.3;
+    }
+
+    .article-content p a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .article-content p a:hover {
+      color: var(--accent-hover);
+      border-color: currentColor;
+    }
+
+    .article-content strong {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .article-content .pull {
+      color: var(--text);
+    }
+
+    /* Charts are wide and dense, so they break out of the text column */
+    .article-content figure {
+      margin: 2rem 0;
+      width: min(56rem, calc(100vw - 4rem));
+    }
+
+    .article-content figure a {
+      display: block;
+    }
+
+    .article-content figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .article-footer {
+      max-width: 38rem;
+      padding: 2rem;
+      border-top: 1px solid var(--text-10);
+    }
+
+    .article-footer a {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .article-footer a:hover {
+      color: var(--accent-hover);
+    }
+
+    @media (min-width: 768px) {
+      .article-nav { padding: 2rem 4rem; }
+      .article-content { padding: 2rem 4rem 4rem; }
+      .article-content h1 { font-size: 2.5rem; }
+      .article-content h2 { font-size: 1.5rem; }
+      .article-content figure { width: min(56rem, calc(100vw - 8rem)); }
+      .article-footer { padding: 2rem 4rem; }
+    }
+
+    @media (min-width: 1024px) {
+      .article-nav { padding: 2rem 6rem; }
+      .article-content { padding: 2rem 6rem 4rem; }
+      .article-content figure { width: min(56rem, calc(100vw - 12rem)); }
+      .article-footer { padding: 2rem 6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="glow"></div>
+    <nav class="article-nav">
+      <a href="/">Soham Mehra</a>
+      <span class="nav-sep">/</span>
+      <a href="/writing/">Writing</a>
+    </nav>
+    <article class="article-content">
+      <time datetime="2026-08-17">August 17, 2026</time>
+
+      <h1>Can Geometry Help Neural Scaling Laws?</h1>
+
+      <p>Most non-invasive biological data is messy. Neural data included. But the promise of what effectively modeling the brain unlocks makes working with that messy data attractive.</p>
+
+      <p>A lot of recent research in the field, especially motivated by the work in language modeling, has found that much of the variance can be modeled by increasing data scale. The primary example that most point to is the Meta Reality Labs(Ctrl-Labs) neural wristband work, which scaled electromyography (EMG) data collection for thousands of participants and now generalizes in use with no subject specific training. There have been efforts that have begun to show inklings of similar results in EEG speech decoding and image reconstruction now too.</p>
+
+      <p>This research, both in the private sector in emerging startups and also in academia, brought to light how data volume (of the right kind and quality) benefits modeling, but also how much the lack of data impacts our ability to work on subject transfer and real time decoding systems.</p>
+
+      <p class="pull"><em>The current rate-limiting step in non-invasive neural decoding is data scale.</em></p>
+
+      <hr>
+
+      <p>The solution to not having enough data is that you need to collect more data. But for neural data and bio data, you don’t exactly have the entire internet to scrape for your datasets. You need to run studies and collect from human participants. If your collection paradigm is set, then this is simple enough.</p>
+
+      <p>There’s only one cost. Time.</p>
+
+      <p>Building a dataset of the scale required, from scratch, where participants are involved isn’t exactly a quick task. So the question comes, what do we do in the meantime?</p>
+
+      <p>There’s a field of machine learning centered on using symmetry and geometry to model systems. One of the schools of thought is that if you can use the geometry present in the data as a prior, or have a model that encodes the geometric structure you can increase the data efficiency of your algorithms.</p>
+
+      <p>So I decided to run a small experiment to explore this idea for motor imagery decoding from EEG, and compare a symmetry-constrained model to a standard model.</p>
+
+      <hr>
+
+      <h2>The Dataset</h2>
+
+      <p>The dataset for this experiment was the <a href="https://moabb.neurotechx.com/docs/generated/moabb.datasets.Cho2017.html" target="_blank" rel="noopener noreferrer">Cho2017</a> left hand / right hand motor imagery task found in the <a href="https://moabb.neurotechx.com/docs/index.html" target="_blank" rel="noopener noreferrer">MOABB Neurotech Benchmark</a> set. It consists of 52 subjects who, after being showing a cue, imagined closing either their left hand or their right hand and a total of 10,520 samples across subjects (~202 per subject. Some more, some less). If you’re interested in more details about the dataset, you can check the links earlier in this paragraph.</p>
+
+      <h2>The Experiment</h2>
+
+      <p>This is obviously not a perfect experiment. It’s still a lower volume of data, even by normal standards, and the modeling techniques here are not a groundbreaking finding for industry, they’re well established. This is to serve more as an exploration/proof of concept.</p>
+
+      <p>In order to explore the effects of symmetry on data efficiency I compared performance of a base model on a leave one subject out setup. For each given configuration of the experiment, I train on 49 of the 52 subjects, use two subjects to determine (if needed) an early stopping point for the training, and then evaluate on the remaining subject. This will allow us to see if we learned some sort of subject transferable information for the decoding task.</p>
+
+      <p>In order to see the impact of the symmetry on helping with data efficiency I ran an experiment withholding portions of data for each subject from the training set. Meaning if we start with 200 samples a subject, the next iteration would only have 160 samples a subject, then 120 samples, and so on. In this case we still be used every subject for training, but reduced samples per subject.</p>
+
+      <p>For each iteration we’ll be tracking both error rate and <a href="https://medium.com/swlh/a-beginners-guide-to-roc-and-auc-curves-d279c1a5e0e6" target="_blank" rel="noopener noreferrer">ROC-AUC</a> for every data regime.</p>
+
+      <h2>The Base Model</h2>
+
+      <p>The base / default model for this experiment is <a href="https://arxiv.org/abs/1611.08024" target="_blank" rel="noopener noreferrer">EEGNet v4</a>, a compact convolutional deep learning model that was effective in both learning and separating the temporal and spatial features of EEG.</p>
+
+      <h2>The Symmetry</h2>
+
+      <p>A left hand / right hand motor imagery task shows up in the brain with a lateralization of activity across the motor cortex. Imagine moving your left hand and it shows up in your right hemisphere, imagine moving your right hand and it shows up in the left.</p>
+
+      <p>Because of this the two classes should have features that are opposite of one another. Flip the channels across the midline and a sample should represent the other class. One class is a mirror of the other.</p>
+
+      <p>While a model might converge on this eventually, our ability to encode this as a prior could save the data needed to learn the structure.</p>
+
+      <p>We can enforce this using Reynolds averaging. We wrapped the EEGNet model during training to bake this into the model by training it on both the sample, and its mirror reflection, then averaging the <a href="https://telnyx.com/learn-ai/logits-ai" target="_blank" rel="noopener noreferrer">logits</a> and using this average for the backward pass. With this enforced the model is only learning the symmetric function.</p>
+
+      <p>A key aspect of this new model is that there is <strong>zero parameter difference.</strong> Just a symmetry constraint during training.</p>
+
+      <h2>The Results</h2>
+
+      <p>The experiment results showed that the symmetry constraint helped. Notably the symmetry model matched the base model’s full data error rate using roughly 60% of the data per subject. Similar differences were shown when tracking the AUC as well.</p>
+
+      <figure>
+        <a href="/writing/images/geometry-scaling-error-rate.png" target="_blank" rel="noopener noreferrer">
+          <img src="/writing/images/geometry-scaling-error-rate.png" width="2999" height="1346" loading="lazy" alt="Line chart titled 'Symmetry cuts error at every data volume': leave-one-subject-out error rate on Cho2017 against data retained per training subject. The symmetry model is below the baseline at every volume, from 0.4377 vs 0.4758 at 5% of the data to 0.3124 vs 0.3403 at 100%, with the largest gap (6.9 points) at 10%.">
+        </a>
+      </figure>
+
+      <figure>
+        <a href="/writing/images/geometry-scaling-auc.png" target="_blank" rel="noopener noreferrer">
+          <img src="/writing/images/geometry-scaling-auc.png" width="2999" height="1346" loading="lazy" alt="Line chart titled 'Symmetry lifts AUC at every data volume': leave-one-subject-out AUC on Cho2017 against data retained per training subject. The symmetry model is above the baseline at every volume, from 0.5817 vs 0.5445 at 5% of the data to 0.7687 vs 0.7269 at 100%, with the largest gap (9.1 points) at 10%.">
+        </a>
+      </figure>
+
+      <p>One of the potential confounds is that the logits averaging could be the reason that the performance improved, given that averaging reduces variance. But after running a control, by running a logits averaging without the mirror sample, the difference doesn’t exist without the symmetry. The gain comes from the constraint.</p>
+
+      <hr>
+
+      <p>This isn’t a perfect test, and it doesn’t discount that you’ll still need data from lots of subjects. However it does pose that finding symmetry and geometry in the structure of neural data could mean that you need less of it to reach your goals, and if not less people, less hours per subject. Definitely a path to explore for anyone trying to develop at scale.</p>
+    </article>
+    <footer class="article-footer">
+      <a href="/writing/">&larr; All writing</a>
+    </footer>
+  </div>
+</body>
+</html>
